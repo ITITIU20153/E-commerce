@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:16
-    container_name: my-postgres
+    container_name: my-e-commerce
     environment:
       POSTGRES_DB: demo_db
       POSTGRES_USER: demo_user
