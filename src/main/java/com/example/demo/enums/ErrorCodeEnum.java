@@ -64,6 +64,12 @@ public enum ErrorCodeEnum {
         HttpStatus.BAD_REQUEST
     ),
 
+    NOT_NULL_ROLE (
+        "NOT_NULL_ROLE",
+        "Role must be not null",
+        HttpStatus.BAD_REQUEST
+    ),
+
     INVALID_CREDENTIALS(
         "INVALID_CREDENTIALS",
         "Username or password is incorrect",

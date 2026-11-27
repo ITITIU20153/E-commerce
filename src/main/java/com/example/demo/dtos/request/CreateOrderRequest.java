@@ -2,8 +2,6 @@ package com.example.demo.dtos.request;
 
 import java.util.List;
 
-import com.example.demo.enums.OrderStatusEnum;
-
 public class CreateOrderRequest {
     private Long userId;
     private String note;

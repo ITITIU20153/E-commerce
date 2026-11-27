@@ -38,7 +38,7 @@ public class SecurityConfig {
                 hasAnyRole("ADMIN","CUSTOMER")
                 
                 .requestMatchers("/auth/**",
-                "/orders/**").permitAll()
+                "/orders/**","/products/**").permitAll()
 
                 .requestMatchers(
                         "/swagger-ui/**",

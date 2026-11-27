@@ -44,14 +44,21 @@ public class UserService {
     @Transactional 
     public RegisterResponse saveUser(RegisterRequest registerRequest) {
         existByUsername(registerRequest.getUsername());
+        if (registerRequest.getRole() == null) {
+            throw new NotFoundException(ErrorCodeEnum.NOT_NULL_ROLE);
+        }
+        //
         UserEntity user = toEntity(registerRequest);
         CartEntity cart = new CartEntity();
+        //Cart
         cart.setCartItemEntities(null);
         cart.setTotalAmount(BigDecimal.ZERO);
         cart.setTotalQuantity(0);
         cart.setUser(user);
+        //User
         user.setCartEntity(cart);
         userRepository.save(user);
+        //Response
         RegisterResponse response = new RegisterResponse();
         response.setHttpCode(HttpStatus.CREATED);
         response.setMess("Register Successfully");

@@ -52,6 +52,15 @@ public class GlobalExceptionHandler {
                     .body(toErrorResponse(e));
         }
 
+        @ExceptionHandler (NotNullException.class) 
+        public ResponseEntity<ErrorResponse> handleNotNullException(
+                NotNullException ex) {
+            ErrorCodeEnum e = ex.getErrorCodeEnum();
+            return ResponseEntity
+                    .status(e.getStatus().value())
+                    .body(toErrorResponse(e));
+        }
+
         private ErrorResponse toErrorResponse(ErrorCodeEnum e) {
             ErrorResponse errorResponse = new ErrorResponse();
             errorResponse.setCode(e.getCode());

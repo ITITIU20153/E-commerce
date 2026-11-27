@@ -1,7 +1,6 @@
 package com.example.demo.controller;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -15,7 +14,6 @@ import com.example.demo.dtos.request.SaveCartRequest;
 import com.example.demo.dtos.request.UpdateCartItemRequest;
 import com.example.demo.dtos.response.CartItemResponse;
 import com.example.demo.dtos.response.CartResponse;
-import com.example.demo.entity.CartItemEntity;
 import com.example.demo.service.CartService;
 
 

@@ -11,5 +11,16 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
+  hazelcast:
+    image: hazelcast/hazelcast:5.5
+    container_name: e-commercal-hazelcast
+    ports:
+      - "5701:5701"
+    environment:
+      HZ_CLUSTERNAME: dev
+      HAZELCAST_CONFIG: /opt/hazelcast/config/hazelcast.yaml
+    volumes:
+      - ./hazelcast/hazelcast.yaml:/opt/hazelcast/config/hazelcast.yaml
+    
 volumes:
   postgres_data:
