@@ -33,6 +33,11 @@ public class ProductController {
         return ResponseEntity.ok(productService.findAllProducts());
     }
 
+    @GetMapping("/active")
+    public ResponseEntity<List<ProductResponse>> findACTIVEProducts() {
+        return ResponseEntity.ok(productService.findProductsByStatusACTIVE());
+    }
+
     @PostMapping()
     public ResponseEntity<Void> saveProduct(@RequestBody ProductRequest p) {
         productService.saveProduct(p);

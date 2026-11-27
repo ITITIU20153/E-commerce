@@ -2,5 +2,5 @@ hazelcast:
   cluster-name: dev
   map:
     productList-cache:
-      time-to-live-seconds: 600
-      backup-count: 1
+      time-to-live-seconds: 259200
+      backup-count: 2

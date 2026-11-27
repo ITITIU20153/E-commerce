@@ -10,6 +10,7 @@ import com.example.demo.dtos.request.ProductRequest;
 import com.example.demo.dtos.response.ProductResponse;
 import com.example.demo.entity.ProductEntity;
 import com.example.demo.enums.ErrorCodeEnum;
+import com.example.demo.enums.ProductStatusEnum;
 import com.example.demo.exception.NotFoundException;
 import com.example.demo.repository.ProductRepository;
 import com.hazelcast.core.Hazelcast;
@@ -20,16 +21,31 @@ import com.hazelcast.map.IMap;
 public class ProductService {
     private ProductRepository productRepository;
     private IMap<String,List<ProductResponse>> productMap;
+    private IMap<String,List<ProductResponse>> productACTIVEMap;
 
     public ProductService(ProductRepository productRepository,HazelcastInstance hazelcastInstance) {
         this.productRepository = productRepository;
         this.productMap = hazelcastInstance.getMap("productList-cache");
+        this.productACTIVEMap = hazelcastInstance.getMap("productACTIVEList-cache");
     }
 
     public ProductResponse findProductById(Long id) {
         ProductEntity p = productRepository.findById(id).orElseThrow(
             () -> new NotFoundException(ErrorCodeEnum.PRODUCT_NOT_FOUND));
         return toResponse(p);
+    }
+
+    public  List<ProductResponse> findProductsByStatusACTIVE() {
+        String Key = "PRODUCTS-ACTIVE-ALL";
+        List<ProductResponse> responseCache = productACTIVEMap.get(Key);
+        if (responseCache != null) {
+            return responseCache;
+        }
+        List<ProductEntity> products = productRepository.findProductsByActiveStatus(ProductStatusEnum.ACTIVE).
+            orElseThrow(() -> new NotFoundException(ErrorCodeEnum.PRODUCT_NOT_FOUND));
+        List<ProductResponse> responses = toResponses(products);
+        productACTIVEMap.put(Key, responses);
+        return  responses;
     }
 
     public  List<ProductResponse> findAllProducts() {
